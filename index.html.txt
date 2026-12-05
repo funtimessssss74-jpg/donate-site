@@ -1,0 +1,358 @@
+!DOCTYPE html
+html lang=ru
+head
+  meta charset=UTF-8
+  meta name=viewport content=width=device-width, initial-scale=1.0
+  titleTENDYMINE — Официальный магазинtitle
+  link href=httpsgoogleapis.com rel=stylesheet
+  style
+    root {
+      --primary #00e5ff;
+      --secondary #7000ff;
+      --bg #0b0c10;
+      --card-bg rgba(25, 28, 38, 0.7);
+      --border rgba(255, 255, 255, 0.08);
+    }
+
+     { box-sizing border-box; margin 0; padding 0; font-family 'Montserrat', sans-serif; }
+
+    body {
+      background radial-gradient(circle at top right, #1a103c, var(--bg) 50%);
+      background-color var(--bg);
+      color #ffffff;
+      min-height 100vh;
+      display flex;
+      flex-direction column;
+      align-items center;
+      overflow-x hidden;
+    }
+
+     Навигация 
+    nav {
+      width 100%;
+      max-width 1100px;
+      padding 25px 20px;
+      display flex;
+      justify-content space-between;
+      align-items center;
+    }
+
+    .logo {
+      font-size 24px;
+      font-weight 900;
+      background linear-gradient(90deg, var(--primary), #a855f7);
+      -webkit-background-clip text;
+      -webkit-text-fill-color transparent;
+      letter-spacing 1.5px;
+    }
+
+    .social-links a {
+      color #b0b8c8;
+      text-decoration none;
+      margin-left 20px;
+      font-weight 700;
+      font-size 14px;
+      transition 0.2s;
+    }
+
+    .social-links ahover { color var(--primary); }
+
+     Главный баннер (Hero) 
+    .hero {
+      text-align center;
+      padding 40px 20px 50px;
+      max-width 750px;
+    }
+
+    .badge {
+      display inline-block;
+      background rgba(0, 229, 255, 0.1);
+      border 1px solid rgba(0, 229, 255, 0.3);
+      color var(--primary);
+      padding 6px 14px;
+      border-radius 50px;
+      font-size 12px;
+      font-weight 700;
+      margin-bottom 18px;
+      text-transform uppercase;
+    }
+
+    .hero h1 {
+      font-size 42px;
+      font-weight 900;
+      line-height 1.2;
+      margin-bottom 15px;
+    }
+
+    .hero p {
+      color #94a3b8;
+      font-size 16px;
+      margin-bottom 30px;
+    }
+
+     Кнопка копирования IP 
+    .ip-box {
+      display inline-flex;
+      align-items center;
+      gap 15px;
+      background var(--card-bg);
+      backdrop-filter blur(12px);
+      border 1px solid var(--border);
+      padding 10px 10px 10px 22px;
+      border-radius 14px;
+      box-shadow 0 10px 30px rgba(0, 0, 0, 0.4);
+    }
+
+    .ip-text {
+      font-weight 700;
+      font-size 16px;
+      letter-spacing 0.5px;
+    }
+
+    .copy-btn {
+      background linear-gradient(135deg, var(--primary), #0099ff);
+      color #0b0c10;
+      border none;
+      padding 10px 18px;
+      border-radius 10px;
+      font-weight 800;
+      font-size 14px;
+      cursor pointer;
+      transition 0.2s;
+    }
+
+    .copy-btnhover { transform scale(1.04); box-shadow 0 0 15px rgba(0, 229, 255, 0.5); }
+
+     Секция товаров 
+    .container {
+      width 100%;
+      max-width 1100px;
+      padding 20px;
+      margin-bottom 60px;
+    }
+
+    .section-title {
+      font-size 24px;
+      font-weight 900;
+      margin-bottom 25px;
+      display flex;
+      align-items center;
+      gap 10px;
+    }
+
+    .grid {
+      display grid;
+      grid-template-columns repeat(auto-fit, minmax(280px, 1fr));
+      gap 24px;
+    }
+
+     Карточка товара 
+    .card {
+      background var(--card-bg);
+      backdrop-filter blur(12px);
+      border 1px solid var(--border);
+      border-radius 20px;
+      padding 28px;
+      display flex;
+      flex-direction column;
+      justify-content space-between;
+      transition 0.3s ease;
+      position relative;
+      overflow hidden;
+    }
+
+    .cardhover {
+      transform translateY(-8px);
+      border-color rgba(0, 229, 255, 0.4);
+      box-shadow 0 15px 35px rgba(0, 229, 255, 0.1);
+    }
+
+    .card.popular {
+      border-color rgba(168, 85, 247, 0.5);
+      background linear-gradient(180deg, rgba(112, 0, 255, 0.12), var(--card-bg));
+    }
+
+    .tag {
+      position absolute;
+      top 18px;
+      right 18px;
+      background #a855f7;
+      color #fff;
+      font-size 11px;
+      font-weight 800;
+      padding 4px 10px;
+      border-radius 6px;
+      text-transform uppercase;
+    }
+
+    .card h3 {
+      font-size 24px;
+      font-weight 900;
+      margin-bottom 14px;
+      color #fff;
+    }
+
+    .features {
+      list-style none;
+      margin-bottom 24px;
+    }
+
+    .features li {
+      color #cbd5e1;
+      font-size 14px;
+      margin-bottom 10px;
+      display flex;
+      align-items center;
+      gap 8px;
+    }
+
+    .features libefore {
+      content ✦;
+      color var(--primary);
+      font-weight bold;
+    }
+
+    .card-footer {
+      border-top 1px solid var(--border);
+      padding-top 18px;
+      display flex;
+      justify-content space-between;
+      align-items center;
+    }
+
+    .price {
+      font-size 24px;
+      font-weight 900;
+      color #fff;
+    }
+
+    .buy-btn {
+      background rgba(255, 255, 255, 0.1);
+      color #fff;
+      text-decoration none;
+      padding 12px 24px;
+      border-radius 12px;
+      font-weight 700;
+      font-size 14px;
+      transition 0.2s;
+    }
+
+    .cardhover .buy-btn, .card.popular .buy-btn {
+      background linear-gradient(135deg, var(--primary), #0099ff);
+      color #0b0c10;
+    }
+
+    footer {
+      margin-top auto;
+      padding 25px;
+      color #64748b;
+      font-size 13px;
+      text-align center;
+    }
+
+    @media (max-width 600px) {
+      .hero h1 { font-size 30px; }
+      .ip-box { flex-direction column; padding 15px; width 100%; }
+      .copy-btn { width 100%; }
+    }
+  style
+head
+body
+
+  nav
+    div class=logoTENDYMINEdiv
+    div class=social-links
+      a href=httpsdiscord.gg target=_blankDiscorda
+      a href=httpsvk.com target=_blankВКонтактеa
+    div
+  nav
+
+  section class=hero
+    div class=badgeВерсия Java 1.16.5 — 1.21.4div
+    h1Твоё лучшее приключение начинается здесьh1
+    pУникальные режимы, честное PvP и мгновенная выдача привилегий после покупки.p
+    
+    div class=ip-box
+      span class=ip-textplay.myserver.ruspan
+      button class=copy-btn onclick=copyIP(this)Скопировать IPbutton
+    div
+  section
+
+  div class=container
+    h2 class=section-titleМагазин привилегийh2
+    div class=grid
+      
+      !-- Товар 1 --
+      div class=card
+        div
+          h3VIPh3
+          ul class=features
+            liУникальный префикс [VIP]li
+            liПолёт в хабе (fly)li
+            liДоступно 3 точки домаli
+            liСохранение опыта при смертиli
+          ul
+        div
+        div class=card-footer
+          div class=price99 ₽div
+          a href=httpsВАШ_МАГАЗИН.easydonate.ru target=_blank class=buy-btnКупитьa
+        div
+      div
+
+      !-- Товар 2 (Выделенный) --
+      div class=card popular
+        div class=tagХит продажdiv
+        div
+          h3PREMIUMh3
+          ul class=features
+            liВсе возможности VIPli
+            liВосстановление здоровья (heal)li
+            liДоступно 6 точек домаli
+            liВход на заполненный серверli
+          ul
+        div
+        div class=card-footer
+          div class=price249 ₽div
+          a href=httpsВАШ_МАГАЗИН.easydonate.ru target=_blank class=buy-btnКупитьa
+        div
+      div
+
+      !-- Товар 3 --
+      div class=card
+        div
+          h3LEGENDh3
+          ul class=features
+            liВсе возможности PREMIUMli
+            liРежим бессмертия (god)li
+            liДоступно 12 точек домаli
+            liСвой кастомный префиксli
+          ul
+        div
+        div class=card-footer
+          div class=price499 ₽div
+          a href=httpsВАШ_МАГАЗИН.easydonate.ru target=_blank class=buy-btnКупитьa
+        div
+      div
+
+    div
+  div
+
+  footer
+    © 2026 TENDYMINE. Все права защищены. Не связано с Mojang AB.
+  footer
+
+  script
+    function copyIP(btn) {
+      navigator.clipboard.writeText('play.myserver.ru');
+      const oldText = btn.innerText;
+      btn.innerText = 'Скопировано!';
+      btn.style.background = '#00e676';
+      setTimeout(() = {
+        btn.innerText = oldText;
+        btn.style.background = '';
+      }, 2000);
+    }
+  script
+
+body
+html
